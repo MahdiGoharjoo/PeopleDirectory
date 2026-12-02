@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PeopleDirectory.Application/PeopleDirectory.Application.csproj" />
+    <Project Path="src/PeopleDirectory.Domain/PeopleDirectory.Domain.csproj" />
+    <Project Path="src/PeopleDirectory.Grpc/PeopleDirectory.Grpc.csproj" />
+    <Project Path="src/PeopleDirectory.Infrastructure/PeopleDirectory.Infrastructure.csproj" />
+  </Folder>
+</Solution>
