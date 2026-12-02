@@ -35,10 +35,23 @@ public class PersonGrpcService : PersonService.PersonServiceBase
                 new Status(StatusCode.InvalidArgument, "National code is required."));
         }
 
+
+        var birthDate = request.BirthDate.ToDateTime();
+
+
+        if (birthDate > DateTime.UtcNow)
+        {
+            throw new RpcException(
+                new Status(
+                    StatusCode.InvalidArgument,
+                    "Birth date cannot be in the future."));
+        }
+
         // Check duplicate national code
+        var nationalCode = request.NationalCode.Trim();
         var nationalCodeExists = await _personRepository
             .ExistsByNationalCodeAsync(
-                request.NationalCode,
+                nationalCode,
                 null,
                 context.CancellationToken);
 
@@ -53,8 +66,8 @@ public class PersonGrpcService : PersonService.PersonServiceBase
         {
             FirstName = request.FirstName.Trim(),
             LastName = request.LastName.Trim(),
-            NationalCode = request.NationalCode.Trim(),
-            BirthDate = request.BirthDate.ToDateTime()
+            NationalCode = nationalCode,
+            BirthDate = birthDate
         };
 
         // Save to database
@@ -141,10 +154,19 @@ public class PersonGrpcService : PersonService.PersonServiceBase
             throw new RpcException(
                 new Status(StatusCode.InvalidArgument, "National code is required."));
         }
+        var birthDate = request.BirthDate.ToDateTime();
 
+        if (birthDate > DateTime.UtcNow)
+        {
+            throw new RpcException(
+                new Status(
+                    StatusCode.InvalidArgument,
+                    "Birth date cannot be in the future."));
+        }
+        var nationalCode = request.NationalCode.Trim();
         var nationalCodeExists = await _personRepository
             .ExistsByNationalCodeAsync(
-                request.NationalCode,
+                nationalCode,
                 request.Id,
                 context.CancellationToken);
 
@@ -159,8 +181,8 @@ public class PersonGrpcService : PersonService.PersonServiceBase
             Id = request.Id,
             FirstName = request.FirstName.Trim(),
             LastName = request.LastName.Trim(),
-            NationalCode = request.NationalCode.Trim(),
-            BirthDate = request.BirthDate.ToDateTime()
+            NationalCode = nationalCode,
+            BirthDate = birthDate
         };
 
         var updatedPerson = await _personRepository.UpdateAsync(

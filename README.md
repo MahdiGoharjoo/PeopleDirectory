@@ -43,11 +43,19 @@ The solution contains four projects:
 
 The project uses SQL Server with Entity Framework Core.
 
+The database name is `PeopleDirectoryDb`.
+
 Before running the application, update the connection string in:
 
 `src/PeopleDirectory.Grpc/appsettings.json`
 
-Then apply the migrations:
+To apply the migrations, install the EF Core CLI tool if it is not already installed:
+
+```bash
+dotnet tool install --global dotnet-ef --version 10.0.14
+```
+
+Then run:
 
 ```bash
 dotnet ef database update --project src/PeopleDirectory.Infrastructure --startup-project src/PeopleDirectory.Grpc
@@ -61,8 +69,16 @@ dotnet build
 dotnet run --project src/PeopleDirectory.Grpc
 ```
 
+The gRPC service runs at:
+
+`http://localhost:5207`
+
 ## Testing
 
 You can test the gRPC methods using Postman.
 
-Import the `person.proto` file and call the available methods through a gRPC request.
+Import the `person.proto` file located in:
+
+`src/PeopleDirectory.Grpc/Protos/person.proto`
+
+Then select the desired method and send a gRPC request.
