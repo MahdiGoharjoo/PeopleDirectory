@@ -82,3 +82,26 @@ Import the `person.proto` file located in:
 `src/PeopleDirectory.Grpc/Protos/person.proto`
 
 Then select the desired method and send a gRPC request.
+### Automated Unit Tests
+
+The project includes automated unit tests written with **xUnit** and **Moq**.
+
+A total of **9 unit tests** cover the four CRUD operations:
+
+| Operation | Test Cases |
+|---|---:|
+| CreatePerson | 3 |
+| GetPerson | 2 |
+| UpdatePerson | 2 |
+| DeletePerson | 2 |
+| **Total** | **9** |
+
+Moq is used to mock the repository dependency, allowing the service methods to be tested independently of the actual database.
+
+To run the tests, execute the following command from the solution root:
+
+```bash
+dotnet test
+```
+
+All 9 tests pass successfully.
