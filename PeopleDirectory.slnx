@@ -5,4 +5,7 @@
     <Project Path="src/PeopleDirectory.Grpc/PeopleDirectory.Grpc.csproj" />
     <Project Path="src/PeopleDirectory.Infrastructure/PeopleDirectory.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PeopleDirectory.Tests/PeopleDirectory.Tests.csproj" />
+  </Folder>
 </Solution>
